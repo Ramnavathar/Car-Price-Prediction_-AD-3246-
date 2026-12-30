@@ -1,97 +1,45 @@
-# 🚗 Car Price Prediction Using Linear Regression
+# Car Price Prediction — Deployment
 
-## 📌 Project Overview
-Car Price Prediction is a Machine Learning project that predicts the resale price of a used car based on its features.
+This deployment app matches the uploaded notebook's trained pipeline and feature names.
 
-This project uses **Linear Regression**, a supervised machine learning algorithm, to estimate the selling price of a car.
+## 1. Export the model from Google Colab
 
-The model takes car details as input and predicts the estimated resale price in Indian Rupees.
+Run all notebook cells through the cell that trains `model` (the notebook's model variable is a scikit-learn Pipeline). Then run:
 
-## 🎯 Project Objective
-- Predict the resale price of a used car.
-- Understand how car age and kilometers driven affect price.
-- Apply Linear Regression to a real-world problem.
-- Create an easy-to-use prediction interface.
+```python
+import joblib
+import sklearn
 
-## 📊 Dataset
-The project uses the CarDekho dataset.
+joblib.dump(model, "car_price_model.pkl")
+print("Saved car_price_model.pkl")
+print("scikit-learn version:", sklearn.__version__)
 
-The dataset contains information about used cars, including:
+from google.colab import files
+files.download("car_price_model.pkl")
+```
 
-- Year
-- Selling Price
-- Present Price
-- Kilometers Driven
-- Fuel Type
-- Seller Type
-- Transmission
-- Owner Count
+Keep the printed scikit-learn version. Use that same version in `requirements.txt` if possible, for example `scikit-learn==<printed-version>`, to avoid pickle compatibility issues.
 
-## 🛠️ Technologies Used
-- Python
-- Google Colab
-- Pandas
-- NumPy
-- Matplotlib
-- Scikit-learn
-- IPyWidgets
+## 2. Project files
 
-## ⚙️ Machine Learning Algorithm
-**Linear Regression**
+Upload these files to the root of one GitHub repository:
+- `app.py`
+- `requirements.txt`
+- `car_price_model.pkl` (downloaded from Colab)
 
-Linear Regression learns the relationship between car features and selling price. It uses this relationship to predict the price of a car with new input details.
+## 3. Run locally (optional)
 
-## 🔄 Project Workflow
-1. Load the dataset
-2. Explore and understand the data
-3. Clean the dataset
-4. Perform data visualization
-5. Select input features and target variable
-6. Convert categorical data using One-Hot Encoding
-7. Split data into training and testing sets
-8. Train the Linear Regression model
-9. Evaluate model performance
-10. Predict the price of a new car
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-## 🧑‍💻 User Input
-The user can select or enter:
+## 4. Deploy on Streamlit Community Cloud
 
-| Car Details | Input |
-|---|---|
-| Car Age | Years |
-| Kilometers Driven | Kilometers |
-| Showroom Price | Lakhs |
-| Fuel Type | Petrol / Diesel / CNG |
-| Transmission | Manual / Automatic |
-| Owner Count | Previous owners |
-| Seller Type | Dealer / Individual |
+1. Push the three files to GitHub.
+2. Open https://share.streamlit.io/ and sign in with GitHub.
+3. Choose **Create app** / **Deploy an app**.
+4. Select the repository, branch (usually `main`), and main file path `app.py`.
+5. Click **Deploy** and wait for the build to finish.
 
-## 📈 Model Evaluation
-The model is evaluated using:
-
-- Mean Absolute Error (MAE)
-- Mean Squared Error (MSE)
-- Root Mean Squared Error (RMSE)
-- R² Score
-
-## 💡 Output
-The application displays the estimated resale price of the car in Indian Rupees based on the details entered by the user.
-
-## 🚀 How to Run
-1. Open Google Colab.
-2. Create a new notebook.
-3. Copy the project code into separate cells.
-4. Run all cells in order.
-5. Enter the car details in the prediction interface.
-6. Click **Predict Car Price** to view the estimated price.
-
-## ⚠️ Disclaimer
-The predicted price is an estimate based on the dataset used for training. Actual resale prices may vary depending on car condition, location, market demand, and other factors.
-
-## 👨‍🎓 Project Type
-Machine Learning Mini Project – Regression
-
-**Project Title:** Used Car Price Prediction Using Linear Regression
-
-## GitHub Reference
-https://github.com/complexiota
+The app reads the categorical dropdown options from the same CarDekho CSV URL used by the notebook. It does not retrain the model in the web app.
